@@ -6,7 +6,7 @@ source tarball, unmodified (5,955,016 bytes; unpacks to `sane-backends-1.0.25/`)
 - SHA-256 `a4d7ba8d62b2dea702ce76be85699940992daf3f44823ddc128812da33dc6e2c`
 - SHA-1   `05824922d91571e1fc2f5cdd270745783d593754`
 
-**Why it is here:** the Pi Zero 2 W cannot scan reliably at 300 dpi with the
+**Why it is here:** the Pi Zero 2 WH cannot scan reliably at 300 dpi with the
 modern SANE genesys backend (the head stalls), so the station builds this legacy
 release into `/opt/sane1025` — see `docs/INSTALL.md` section 6. The SANE project
 no longer hosts 1.0.25, so the tarball is vendored to keep the build reproducible.
