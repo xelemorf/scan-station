@@ -40,8 +40,8 @@ display makes the process clearer and more convenient.
 - **Scanner:** Canon CanoScan LiDE 200 (USB `04a9:1905`), uses its 4 buttons via SANE.
   Connect it to the Pi's micro-USB OTG port with a **USB-A to Micro-USB OTG adapter or
   cable** (a Mini-USB to Micro-USB cable is being tested as the one-cable alternative).
-- **Host:** **Raspberry Pi Zero 2 WH** — the Zero 2 W with its 40-pin GPIO header
-  pre-soldered; the optional e-paper HAT needs it (a plain Zero 2 W has no GPIO
+- **Host:** **Raspberry Pi Zero 2 WH** — the WH variant has its 40-pin GPIO header
+  pre-soldered; the optional e-paper HAT needs it (the plain board has no GPIO
   header) — running **Raspberry Pi OS Lite**, the no-GUI build of the latest
   **Debian 13 "trixie"** release (reference image 2026-12-25, kernel
   6.18.65+rpt-rpi-v7); SPI enabled for the e-paper.

@@ -1,7 +1,7 @@
 # Installation
 
 Reference build: **Raspberry Pi OS Lite** (no GUI, Debian 13 "trixie") on a
-Raspberry Pi Zero 2 WH (the Zero 2 W with its 40-pin GPIO header pre-soldered — needed for the optional e-paper HAT). Flash the card with **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**
+Raspberry Pi Zero 2 WH (the WH variant has its 40-pin GPIO header pre-soldered — needed for the optional e-paper HAT). Flash the card with **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**
 — the go-to tool for flashing Raspberry Pi OS.
 Everything from this repo is copied to the same paths the reference station uses.
 

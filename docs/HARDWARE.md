@@ -8,7 +8,7 @@
     [`vendor/waveshare_epd/`](../vendor/waveshare_epd/))
   - board photo: [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
   - mounted on the Raspberry Pi 40-pin GPIO header (the Pi must be the **Zero 2 WH** —
-    the Zero 2 W with the header pre-soldered); BS jumper at `0`
+    the header-soldered variant); BS jumper at `0`
     (4-line SPI, SPI0 CE0)
   - control pins (from [`vendor/waveshare_epd/epdconfig.py`](../vendor/waveshare_epd/epdconfig.py)):
     `RST=17, DC=25, CS=8, BUSY=24, PWR=18`
@@ -36,8 +36,8 @@
 
 ## Host
 
-- **Raspberry Pi Zero 2 WH** — the Zero 2 W with its 40-pin GPIO header
-  pre-soldered; the optional e-paper HAT needs it (a plain Zero 2 W has no GPIO
+- **Raspberry Pi Zero 2 WH** — the WH variant has its 40-pin GPIO header
+  pre-soldered; the optional e-paper HAT needs it (the plain board has no GPIO
   header) — running **Raspberry Pi OS Lite**, the no-GUI build of Raspberry Pi OS
   based on the latest **Debian 13 "trixie"** (reference image 2026-12-25, kernel
   6.18.65+rpt-rpi-v7). Read-only root via `overlayroot=tmpfs` (root changes go to
