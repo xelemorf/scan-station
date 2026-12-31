@@ -74,15 +74,18 @@ QR sticker._
   micro-USB plugs holds them in place — they cannot move at all, so they put no
   stress on the micro-USB port while the scanner lid is handled.
 - Printed on the lid: a "Scan Station Usage" QR code — it points to a **raw text
-  copy of [`docs/USAGE.md`](USAGE.md)** hosted on a paste service — and the 4 function labels
-  (Paperless Single / Paperless Multi / BW Scanned / Color Scanned).
+  copy of [`docs/USAGE.md`](USAGE.md)** on [pastebin.com](https://pastebin.com/)
+  (the QR must encode the **raw link**, `https://pastebin.com/raw/<id>` — not the
+  normal paste page) — and the 4 function labels (Paperless Single / Paperless
+  Multi / BW Scanned / Color Scanned).
 
 ### The usage QR sticker — how to replicate it
 
 The sticker is just a QR code whose payload is the **raw URL** of a plain-text
 usage file (the original build does not publish its link here). To make your own:
 
-1. Paste the text of [`docs/USAGE.md`](USAGE.md) into a paste host (pastebin or any other).
+1. Paste the text of [`docs/USAGE.md`](USAGE.md) into a paste host (e.g.
+   [pastebin.com](https://pastebin.com/)).
    Make it public / viewable without login and copy its **raw** URL — for
    pastebin that is `https://pastebin.com/raw/<id>` (not the normal page).
 2. Encode that URL into a QR code, e.g. `qrencode -l M -s 8 -o usage-qr.png
