@@ -16,13 +16,13 @@ The scanner's own four hardware buttons become a tiny appliance:
 | **COPY** | one page, 300 dpi black & white | Paperless-ngx |
 | **SCAN** | multi-page batch → one merged PDF, 300 dpi (60 s quiet, or press **COPY** to send now) | Paperless-ngx |
 | **PDF** | one black & white document scan, 300 dpi | file share (SMB/CIFS) |
-| **E-MAIL** | one colour / photo scan, 300 dpi | file share (SMB/CIFS) |
+| **E-MAIL** | one color / photo scan, 300 dpi | file share (SMB/CIFS) |
 
 **All scan modes use 300 dpi.**
 
 The e-paper HAT shows live status: `Scanner: Online/Offline`, the multi-page
 counter (`LAST SCANNED` / `NEXT PAGE`), `✓ SENT` / `✓ SAVED` confirmations and
-error screens. It refreshes ~16 s per update (3-colour e-paper waveform) and
+error screens. It refreshes ~16 s per update (3-color e-paper waveform) and
 blanks to white after 3 min of quiet to avoid burn-in.
 
 **Why the display?** When scanning a multi-page document, it is easy to lose
@@ -133,11 +133,12 @@ attached.
 
 ## Measured timings
 
-From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `performance`):
+From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `performance`).
+**The scan itself takes the same time in every mode (~26 s)** — what differs is only the post-processing:
 
-- **Button press → scan captured:** ~26 s (B/W Lineart or Color, 300 dpi)
-- **B/W single page, end to end (COPY / PDF):** **~30 s** — 26 s scan + ~3–4 s encode/upload
-- **Colour E-MAIL, end to end:** **~42–44 s** — 26 s scan + 15–18 s colour encode/save
+- **Button press → scan captured:** ~26 s, both B/W and Color (300 dpi)
+- **B/W single page, end to end (COPY / PDF):** **~30 s** — 26 s scan + ~3–4 s post-processing (encode/upload)
+- **Color E-MAIL, end to end:** **~42–44 s** — 26 s scan + 15–18 s color post-processing (encode/save)
 - **Multipage:** ~26 s scan + ~3 s background encode per page (the next SCAN is accepted
   once the head has parked); after the last page a 60 s quiet window, then the merged
   PDF uploads in ~2 s — pressing **COPY** to flush sends ~1–2 s after the last page's
@@ -146,10 +147,10 @@ From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `perf
 
 ## Known limits
 
-- The e-paper panel only offers one ~16 s refresh waveform (3-colour); no partial
+- The e-paper panel only offers one ~16 s refresh waveform (3-color); no partial
   refresh was achievable (custom-LUT attempts hang the controller). The UI is
   event-driven and batches its updates around that.
-- 300 dpi colour through the modern SANE genesys backend stalls on this Pi, so the
+- 300 dpi color through the modern SANE genesys backend stalls on this Pi, so the
   station uses legacy sane-backends 1.0.25 in `/opt/sane1025` (see INSTALL).
 
 ## License

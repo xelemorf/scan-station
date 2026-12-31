@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PNM -> PNG (PIL, compress_level 1: ~7.6 s for 300dpi colour vs ~20 s scanimage zlib)."""
+"""PNM -> PNG (PIL, compress_level 1: ~7.6 s for 300dpi color vs ~20 s scanimage zlib)."""
 import sys
 from PIL import Image
 

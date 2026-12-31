@@ -17,7 +17,7 @@ Buttons on the scanner (top row, left to right):
 | **COPY** | black & white document scan, 300 dpi | Paperless (Single page) |
 | **SCAN** | black & white document scan, 300 dpi | Paperless (Multi page) |
 | **PDF** | black & white document scan, 300 dpi | file share `\\fileserver.local\scanned\` |
-| **E-MAIL** | colour / photo scan, 300 dpi | file share `\\fileserver.local\scanned\` |
+| **E-MAIL** | color / photo scan, 300 dpi | file share `\\fileserver.local\scanned\` |
 
 **All scan modes use 300 dpi.**
 

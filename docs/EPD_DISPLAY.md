@@ -23,7 +23,7 @@ All 19 screens: [`docs/screenshots/`](screenshots/) · overview:
   the scanner's USB presence (`04a9:1905`, must be bound to the usb driver), picks
   a *view* (a key + render args), and only redraws when the key changes.
   Rendering lives in [`scanner_ui.py`](../scripts/epd/scanner_ui.py).
-- **Refresh** — ~16 s per update: that is the panel's 3-colour OTP waveform and
+- **Refresh** — ~16 s per update: that is the panel's 3-color OTP waveform and
   the only one it offers (the controller's black/white mode is also 16 s; a
   custom partial-update LUT hangs this panel). So the UI is static frames and
   event-driven redraws, no animation.

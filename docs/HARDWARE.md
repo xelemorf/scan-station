@@ -3,7 +3,7 @@
 ## E-paper status display
 
 - **Waveshare 2.13 inch e-Paper HAT — V4, Rev 2.1 (black and red)**
-  - 250 × 122 pixels, 3-colour e-paper (black / white / red)
+  - 250 × 122 pixels, 3-color e-paper (black / white / red)
   - driver: `epd2in13b_V4` (vendor driver copied from Waveshare's e-Paper repo,
     [`vendor/waveshare_epd/`](../vendor/waveshare_epd/))
   - board photo: [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
@@ -11,7 +11,7 @@
     (4-line SPI, SPI0 CE0)
   - control pins (from [`vendor/waveshare_epd/epdconfig.py`](../vendor/waveshare_epd/epdconfig.py)):
     `RST=17, DC=25, CS=8, BUSY=24, PWR=18`
-  - refresh: ~16 s full update (3-colour OTP waveform, the only one the panel
+  - refresh: ~16 s full update (3-color OTP waveform, the only one the panel
     offers — see [`docs/EPD_DISPLAY.md`](EPD_DISPLAY.md))
 
 ## Scanner

@@ -4,7 +4,7 @@
 #   copy  -> Paperless single page: 300 dpi B/W document (adaptive threshold)
 #   scan  -> Paperless multipage: 300 dpi B/W pages accumulate, flush after MULTIPAGE_IDLE s quiet
 #   file  -> PDF button: 300 dpi B/W document scan            -> \\fileserver\scanned
-#   email -> E-MAIL button: 300 dpi colour / photo scan       -> \\fileserver\scanned
+#   email -> E-MAIL button: 300 dpi color / photo scan       -> \\fileserver\scanned
 # Files are named date-first: YYYYMMDD-HHMMSS-bw.png / -color.png / -bw-multipage.pdf
 set -u
 cd / || true
@@ -24,7 +24,7 @@ MP=/var/lib/scanner/mp
 mkdir -p "$WORK" "$FAILED" "$MP"
 
 # legacy sane-backends 1.0.25 (2015 genesys) — the modern backend stalls the head at 300-400 dpi
-# colour; 1.0.25 scans 300 dpi colour clean in ~30 s. Its scanimage has no -o → redirect stdout.
+# color; 1.0.25 scans 300 dpi color clean in ~30 s. Its scanimage has no -o → redirect stdout.
 SANE1025_BIN=/opt/sane1025/bin/scanimage
 SANE1025_LIB=/opt/sane1025/lib
 SANE1025_CONF=/opt/sane1025/etc/sane.d

@@ -183,7 +183,7 @@ should switch to `SCANNING…` and then the result screen.
   Persist changes through `overlayroot-chroot` (or temporarily
   disable the overlay) — edits made in the tmpfs overlay are lost on reboot.
 - [`cpu-governor-performance.service`](../config/systemd/cpu-governor-performance.service) pins the CPU governor to `performance`;
-  without it 300 dpi colour scans stutter (USB throughput).
+  without it 300 dpi color scans stutter (USB throughput).
 - **The e-paper display is optional** — the project works without it (skip
   [`scanner-display.service`](../config/systemd/scanner-display.service)); no scan depends on status writes succeeding.
 - [`scanner-notify.py`](../scripts/sbin/scanner-notify.py) is optional: without `/etc/scanner/smtp.json` the udev
