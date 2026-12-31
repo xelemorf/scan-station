@@ -93,6 +93,8 @@ action in [`config/scanbd/scanner.d/scanner.conf`](config/scanbd/scanner.d/scann
 
 **AI coding agents:** start with [`AGENTS.md`](AGENTS.md) — repo rules, layout and verification in one file.
 
+**LLM index:** [`llms.txt`](llms.txt) — a compact map of the docs for LLM tools.
+
 ## Repository layout
 
 ```

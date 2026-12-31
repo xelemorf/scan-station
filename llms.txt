@@ -1,0 +1,30 @@
+# Scan Station
+
+> Button-driven document scanning station built around a Canon CanoScan LiDE 200
+> on a Raspberry Pi Zero 2 W: scanbd turns the scanner's four hardware buttons
+> into Paperless-ngx uploads or CIFS-share files, with an optional Waveshare
+> 2.13" e-Paper HAT (V4, Rev 2.1, black & red) status display. All modes 300 dpi.
+
+## Docs
+
+- [README.md](https://github.com/xelemorf/scan-station/blob/main/README.md): overview, hardware, how it works, measured timings, repository layout
+- [AGENTS.md](https://github.com/xelemorf/scan-station/blob/main/AGENTS.md): self-contained rules for AI coding agents
+- [docs/INSTALL.md](https://github.com/xelemorf/scan-station/blob/main/docs/INSTALL.md): full installation guide (OS, SPI, sane-backends 1.0.25, services)
+- [docs/HARDWARE.md](https://github.com/xelemorf/scan-station/blob/main/docs/HARDWARE.md): hardware, power, storage, photos, mounting
+- [docs/USAGE.md](https://github.com/xelemorf/scan-station/blob/main/docs/USAGE.md): quick usage reminder (plain text: docs/USAGE.txt)
+- [docs/EPD_DISPLAY.md](https://github.com/xelemorf/scan-station/blob/main/docs/EPD_DISPLAY.md): e-paper display states and the daemon
+- [docs/screenshots/contact_sheet.png](https://github.com/xelemorf/scan-station/blob/main/docs/screenshots/contact_sheet.png): all 19 display screens
+
+## Code
+
+- [scripts/scanner.sh](https://github.com/xelemorf/scan-station/blob/main/scripts/scanner.sh): scanbd action dispatcher (COPY / SCAN / PDF / E-MAIL)
+- [scripts/epd/scanner_display.py](https://github.com/xelemorf/scan-station/blob/main/scripts/epd/scanner_display.py): e-paper display daemon
+- [scripts/epd/scanner_ui.py](https://github.com/xelemorf/scan-station/blob/main/scripts/epd/scanner_ui.py): screen renderer
+- [tests/test_decide.py](https://github.com/xelemorf/scan-station/blob/main/tests/test_decide.py): offline state-machine tests
+
+## Optional
+
+- [config/scan.env.example](https://github.com/xelemorf/scan-station/blob/main/config/scan.env.example): configuration template (placeholders only)
+- [vendor/waveshare_epd/](https://github.com/xelemorf/scan-station/tree/main/vendor/waveshare_epd): vendored Waveshare e-paper driver
+- [vendor/sane-backends/](https://github.com/xelemorf/scan-station/tree/main/vendor/sane-backends): vendored sane-backends 1.0.25 source tarball
+- [LICENSE](https://github.com/xelemorf/scan-station/blob/main/LICENSE): PolyForm Noncommercial 1.0.0
