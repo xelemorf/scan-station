@@ -59,9 +59,10 @@ QR sticker._
 
 ## Mounting (as built)
 
-- Raspberry Pi Zero 2 W and the e-paper HAT are stuck to the scanner lid with
-  clear adhesive cable clips; a short USB cable runs from the Pi to the scanner,
-  power comes in via a cable clipped to the lid.
+- The **Raspberry Pi Zero 2 W is secured to the scanner lid with Dual Lock tape**;
+  the e-paper HAT sits on its GPIO header. A short USB cable runs from the Pi to
+  the scanner, power comes in via a cable clipped to the lid; clear adhesive
+  cable clips keep the cable runs tidy.
 - **Fasten the cables to the scanner lid** so the lid's movement is taken up by
   the clipped runs and not by the connectors — otherwise continuously opening
   and closing the lid stresses the micro-USB ports (on the Pi and the scanner)
