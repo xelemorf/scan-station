@@ -86,8 +86,9 @@ usage file (the original build does not publish its link here). To make your own
 
 1. Paste the text of [`docs/USAGE.md`](USAGE.md) into a paste host (e.g.
    [pastebin.com](https://pastebin.com/)).
-   Make it public / viewable without login and copy its **raw** URL — for
-   pastebin that is `https://pastebin.com/raw/<id>` (not the normal page).
+   Make it **unlisted** (viewable without login, not public) and copy its
+   **raw** URL — for pastebin that is `https://pastebin.com/raw/<id>` (not the
+   normal page).
 2. Encode that URL into a QR code, e.g. `qrencode -l M -s 8 -o usage-qr.png
    "<raw-url>"`, or any QR generator.
 3. Print it ~4–5 cm wide and stick it on the scanner lid next to the four
