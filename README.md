@@ -131,6 +131,19 @@ The e-paper display is an add-on, not a dependency: status writes are wrapped
 best-effort (`timeout 2 … || true`) and every scan path works with no display
 attached.
 
+## Measured timings
+
+From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `performance`):
+
+- **Button press → scan captured:** ~26 s (B/W Lineart or Color, 300 dpi)
+- **B/W single page, end to end (COPY / PDF):** **~30 s** — 26 s scan + ~3–4 s encode/upload
+- **Colour E-MAIL, end to end:** **~42–44 s** — 26 s scan + 15–18 s colour encode/save
+- **Multipage:** ~26 s scan + ~3 s background encode per page (the next SCAN is accepted
+  once the head has parked); after the last page a 60 s quiet window, then the merged
+  PDF uploads in ~2 s — pressing **COPY** to flush sends ~1–2 s after the last page's
+  encoder finishes.
+- **E-paper refresh:** ~16 s per update (18.6 s including init).
+
 ## Known limits
 
 - The e-paper panel only offers one ~16 s refresh waveform (3-colour); no partial
