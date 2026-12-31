@@ -16,8 +16,9 @@ HOW MULTIPAGE (SCAN) WORKS
      the background (~4 s more); the button becomes live again when the scan ends
      (after the head returned to its starting point, +3 sec).
   2. Put the next page on the glass and press SCAN again after the scan ends —
-     you have 60 s from the previous page. Every press adds a page and restarts
-     the 60 s quiet timer.
+     wait about 3 s after the head parks before pressing again (the scanner
+     ignores the button while the head is still moving). You have 60 s from the
+     previous page. Every press adds a page and restarts the 60 s quiet timer.
   3. When 60 s pass without a new press, all pages are merged into ONE PDF and sent
      to Paperless ("Multipage scan YYYY-MM-DD HH:MM").
      It appears there after OCR, roughly 1-2 minutes — refresh the browser page.

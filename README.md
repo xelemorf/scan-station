@@ -153,7 +153,7 @@ From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `perf
 - **B/W single page, end to end (COPY / PDF):** **~30 s** — 26 s scan + ~3–4 s post-processing (encode/upload)
 - **Color E-MAIL, end to end:** **~42–44 s** — 26 s scan + 15–18 s color post-processing (encode/save)
 - **Multipage:** ~26 s scan + ~3 s background encode per page (the next SCAN is accepted
-  once the head has parked); after the last page a 60 s quiet window, then the merged
+  once the head has parked — wait ~3 s after the scan ends); after the last page a 60 s quiet window, then the merged
   PDF uploads in ~2 s — pressing **COPY** to flush sends ~1–2 s after the last page's
   encoder finishes.
 - **E-paper refresh:** ~16 s per update (18.6 s including init).
