@@ -8,6 +8,8 @@ paste on the file share or behind the QR sticker.
 
 Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 W (`scanstation.local`)
 
+A quick reminder of how the station works — handy if it hasn't been used for months.
+
 Buttons on the scanner (top row, left to right):
 
 | Button | Scan | Where it goes |
