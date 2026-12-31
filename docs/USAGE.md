@@ -3,6 +3,9 @@
 The "Scan Station Usage" QR code on the scanner lid opens a raw-text pasted copy
 of this page (see `docs/HARDWARE.md` for how to make your own QR sticker).
 
+Plain-text quick reminder: [`docs/USAGE.txt`](USAGE.txt) — the same text, ready to
+paste on the file share or behind the QR sticker.
+
 Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 W (`scanstation.local`)
 
 Buttons on the scanner (top row, left to right):

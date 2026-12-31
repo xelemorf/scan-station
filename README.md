@@ -106,7 +106,7 @@ scripts/
   sbin/            scanner-notify.py, scanner-usb-watchdog.sh, scanner-wait-net.sh,
                    scanner-pause-scan.sh, cpu-perf.sh
 vendor/waveshare_epd/   Waveshare epd2in13b_V4 driver (see its README)
-docs/              HARDWARE, INSTALL, USAGE, EPD_DISPLAY + screenshots/ + hardware/
+docs/              HARDWARE, INSTALL, USAGE.md + USAGE.txt, EPD_DISPLAY + screenshots/ + hardware/
 tests/             test_decide.py (state machine tests, no hardware needed)
 ```
 
