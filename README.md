@@ -91,6 +91,8 @@ action in [`config/scanbd/scanner.d/scanner.conf`](config/scanbd/scanner.d/scann
   [scanner lost](docs/screenshots/notifier-scanner-lost.png) ·
   [scanner back](docs/screenshots/notifier-scanner-back.png).
 
+**AI coding agents:** start with [`AGENTS.md`](AGENTS.md) — repo rules, layout and verification in one file.
+
 ## Repository layout
 
 ```
