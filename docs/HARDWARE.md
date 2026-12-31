@@ -5,14 +5,14 @@
 - **Waveshare 2.13 inch e-Paper HAT — V4, Rev 2.1 (black and red)**
   - 250 × 122 pixels, 3-colour e-paper (black / white / red)
   - driver: `epd2in13b_V4` (vendor driver copied from Waveshare's e-Paper repo,
-    `vendor/waveshare_epd/`)
-  - board photo: [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
+    [`vendor/waveshare_epd/`](../vendor/waveshare_epd/))
+  - board photo: [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
   - mounted on the Raspberry Pi 40-pin GPIO header; BS jumper at `0`
     (4-line SPI, SPI0 CE0)
-  - control pins (from `vendor/waveshare_epd/epdconfig.py`):
+  - control pins (from [`vendor/waveshare_epd/epdconfig.py`](../vendor/waveshare_epd/epdconfig.py)):
     `RST=17, DC=25, CS=8, BUSY=24, PWR=18`
   - refresh: ~16 s full update (3-colour OTP waveform, the only one the panel
-    offers — see `docs/EPD_DISPLAY.md`)
+    offers — see [`docs/EPD_DISPLAY.md`](EPD_DISPLAY.md))
 
 ## Scanner
 
@@ -48,12 +48,12 @@
   cards are readily available — but avoid 16 GB and smaller: those are less
   performant.
 
-_Whole-station photo: `docs/hardware/scan-station.jpg` — the assembled station on
+_Whole-station photo: [`docs/hardware/scan-station.jpg`](hardware/scan-station.jpg) — the assembled station on
 the Canon CanoScan LiDE 200 lid: Raspberry Pi + e-paper HAT showing the idle screen,
 the USB hub/cabling, the printed function labels and the "Scan Station Usage" QR
 sticker._
 
-_Buttons/labels close-up: `docs/hardware/scan-station-buttons.jpg` — the four
+_Buttons/labels close-up: [`docs/hardware/scan-station-buttons.jpg`](hardware/scan-station-buttons.jpg) — the four
 scanner buttons (COPY / SCAN / PDF / E-MAIL), the printed function labels and the
 QR sticker._
 
@@ -70,7 +70,7 @@ QR sticker._
   connector is)** — a bundle there can prevent the lid from staying open and it
   will auto-close.
 - Printed on the lid: a "Scan Station Usage" QR code — it points to a **raw text
-  copy of `docs/USAGE.md`** hosted on a paste service — and the 4 function labels
+  copy of [`docs/USAGE.md`](USAGE.md)** hosted on a paste service — and the 4 function labels
   (Paperless Single / Paperless Multi / BW Scanned / Color Scanned).
 
 ### The usage QR sticker — how to replicate it
@@ -78,7 +78,7 @@ QR sticker._
 The sticker is just a QR code whose payload is the **raw URL** of a plain-text
 usage file (the original build does not publish its link here). To make your own:
 
-1. Paste the text of `docs/USAGE.md` into a paste host (pastebin or any other).
+1. Paste the text of [`docs/USAGE.md`](USAGE.md) into a paste host (pastebin or any other).
    Make it public / viewable without login and copy its **raw** URL — for
    pastebin that is `https://pastebin.com/raw/<id>` (not the normal page).
 2. Encode that URL into a QR code, e.g. `qrencode -l M -s 8 -o usage-qr.png

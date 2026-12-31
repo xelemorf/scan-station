@@ -18,11 +18,11 @@ All 19 screens: [`docs/screenshots/`](screenshots/) · overview:
   rewrites `/var/lib/scanner/display/status.json` (`{ts, action, phase, page,
   pages, message, detail}`). It is best-effort and never blocks a scan:
   `timeout 2 ... || true`.
-- **Daemon** — `scanner-display.service` runs `scanner_display.py`. Every 0.5 s
+- **Daemon** — [`scanner-display.service`](../config/systemd/scanner-display.service) runs [`scanner_display.py`](../scripts/epd/scanner_display.py). Every 0.5 s
   `decide()` reads `status.json`, the multipage spool (`/var/lib/scanner/mp`) and
   the scanner's USB presence (`04a9:1905`, must be bound to the usb driver), picks
   a *view* (a key + render args), and only redraws when the key changes.
-  Rendering lives in `scanner_ui.py`.
+  Rendering lives in [`scanner_ui.py`](../scripts/epd/scanner_ui.py).
 - **Refresh** — ~16 s per update: that is the panel's 3-colour OTP waveform and
   the only one it offers (the controller's black/white mode is also 16 s; a
   custom partial-update LUT hangs this panel). So the UI is static frames and
@@ -48,14 +48,14 @@ A new action (any status write) replaces the current screen immediately.
 
 ## Files
 
-- `scripts/epd/scanner_display.py` — daemon: state machine `decide()`, `render()`,
+- [`scripts/epd/scanner_display.py`](../scripts/epd/scanner_display.py) — daemon: state machine `decide()`, `render()`,
   display `present()`, blank/online timers.
-- `scripts/epd/scanner_ui.py` — all drawing (250×122 canvas, DejaVu fonts, black
+- [`scripts/epd/scanner_ui.py`](../scripts/epd/scanner_ui.py) — all drawing (250×122 canvas, DejaVu fonts, black
   + red planes).
-- `scripts/epd/status_set.py` — status writer used by the shell scripts.
-- `tests/test_decide.py` — offline state-machine tests (18 checks, no e-paper).
+- [`scripts/epd/status_set.py`](../scripts/epd/status_set.py) — status writer used by the shell scripts.
+- [`tests/test_decide.py`](../tests/test_decide.py) — offline state-machine tests (18 checks, no e-paper).
 
 ## Re-generating the screenshots
 
-`docs/screenshots/` was rendered from the same `scanner_ui.py` (3× nearest
-scaling) — see `docs/screenshots/contact_sheet.png` for the labelled overview.
+[`docs/screenshots/`](screenshots/) was rendered from the same [`scanner_ui.py`](../scripts/epd/scanner_ui.py) (3× nearest
+scaling) — see [`docs/screenshots/contact_sheet.png`](screenshots/contact_sheet.png) for the labelled overview.

@@ -53,7 +53,7 @@ display makes the process clearer and more convenient.
   supplies brown out under scan load.
 - **SD card:** enable the filesystem overlay (`raspi-config` → **Performance Options →
   Overlay File System**) — power is cut by pulling the plug; the overlay keeps the
-  root read-only so the card cannot corrupt (see `docs/INSTALL.md`). Changes live in
+  root read-only so the card cannot corrupt (see [`docs/INSTALL.md`](docs/INSTALL.md)). Changes live in
   RAM, so failed scans would be discarded on power loss.
 - **Destination:** a Paperless-ngx server (API upload) and a CIFS file share for the
   PDF / E-MAIL outputs.
@@ -64,28 +64,28 @@ Details + installation notes: [`docs/HARDWARE.md`](docs/HARDWARE.md),
 ## How it works
 
 `scanbd` polls the scanner's buttons through SANE. Each button is mapped to an
-action in `config/scanbd/scanner.d/scanner.conf`, which runs
+action in [`config/scanbd/scanner.d/scanner.conf`](config/scanbd/scanner.d/scanner.conf), which runs
 `/etc/scanbd/scripts/scanner.sh` with `SCANBD_ACTION=copy|scan|file|email`.
 
-- **Scanning** – `scanner.sh` captures directly to a PNM file via the genesys
+- **Scanning** – [`scanner.sh`](scripts/scanner.sh) captures directly to a PNM file via the genesys
   backend (`scanimage`), then exits so `scanbd` can poll the buttons again while
-  the head parks. A background encoder (`page-encode.sh` / `single-encode.sh`)
-  converts to 1-bit B/W (adaptive threshold, `binarize.py`) or PNG and uploads /
+  the head parks. A background encoder ([`page-encode.sh`](scripts/page-encode.sh) / [`single-encode.sh`](scripts/single-encode.sh))
+  converts to 1-bit B/W (adaptive threshold, [`binarize.py`](scripts/binarize.py)) or PNG and uploads /
   moves the result.
 - **Multi-page** – each `SCAN` press adds `page-NNN.png` to `/var/lib/scanner/mp`;
   a finalizer thread merges them into one PDF after 60 s quiet (`MULTIPAGE_IDLE`)
   or immediately when **COPY** is pressed (`mp/flush`). A page is counted on the
   display as soon as its capture starts.
 - **Retry** – failed Paperless uploads stay in `/var/lib/scanner/failed/`;
-  `scanner-retry.timer` re-tries every 2 min.
+  [`scanner-retry.timer`](config/systemd/scanner-retry.timer) re-tries every 2 min.
 - **Watchdogs** – a USB watchdog restarts `scanbd` when the scanner is attached
   but nobody polls it; a boot guard waits for the network and (re)mounts the
   CIFS share; udev rules re-probe/rescan on USB add.
-- **Display (optional)** – `scanner-display.service` runs `scanner_display.py`, which reads
-  `status.json` (pushed by the scripts via `status_set.py`) plus the mp spool and
-  renders one of 19 screens (`scanner_ui.py`). It also reflects scanner
+- **Display (optional)** – [`scanner-display.service`](config/systemd/scanner-display.service) runs [`scanner_display.py`](scripts/epd/scanner_display.py), which reads
+  `status.json` (pushed by the scripts via [`status_set.py`](scripts/epd/status_set.py)) plus the mp spool and
+  renders one of 19 screens ([`scanner_ui.py`](scripts/epd/scanner_ui.py)). It also reflects scanner
   USB presence (`Scanner: Online/Offline`) and blanks white after 3 min idle.
-- **Notifier** (optional) – `scanner-notify.py` sends a styled HTML e-mail on
+- **Notifier** (optional) – [`scanner-notify.py`](scripts/sbin/scanner-notify.py) sends a styled HTML e-mail on
   scanner attach/lost and on boot. Screenshots:
   [boot online](docs/screenshots/notifier-boot-online.png) ·
   [scanner lost](docs/screenshots/notifier-scanner-lost.png) ·
@@ -116,7 +116,7 @@ tests/             test_decide.py (state machine tests, no hardware needed)
 1. Flash **Raspberry Pi OS Lite** with [Raspberry Pi Imager](https://www.raspberrypi.com/software/) — the go-to tool for flashing Raspberry Pi OS.
 2. See [`docs/INSTALL.md`](docs/INSTALL.md) — OS packages, SPI, file layout, config.
 3. Run the state machine tests: `python3 tests/test_decide.py`.
-4. `docs/EPD_DISPLAY.md` — what each screen means and how the display daemon works.
+4. [`docs/EPD_DISPLAY.md`](docs/EPD_DISPLAY.md) — what each screen means and how the display daemon works.
 
 ## Related
 
@@ -147,4 +147,4 @@ education, charities / public bodies. **Commercial use requires a separate
 license** — open an issue or contact [@xelemorf](https://github.com/xelemorf) to
 arrange one. See [`LICENSE`](LICENSE).
 
-`vendor/waveshare_epd/` is Waveshare sample code (see `vendor/waveshare_epd/README.md`).
+[`vendor/waveshare_epd/`](vendor/waveshare_epd/) is Waveshare sample code (see [`vendor/waveshare_epd/README.md`](vendor/waveshare_epd/README.md)).

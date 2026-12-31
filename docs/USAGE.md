@@ -1,7 +1,7 @@
 # Scan Station — usage
 
 The "Scan Station Usage" QR code on the scanner lid opens a raw-text pasted copy
-of this page (see `docs/HARDWARE.md` for how to make your own QR sticker).
+of this page (see [`docs/HARDWARE.md`](HARDWARE.md) for how to make your own QR sticker).
 
 Plain-text quick reminder: [`docs/USAGE.txt`](USAGE.txt) — the same text, ready to
 paste on the file share or behind the QR sticker.
@@ -69,6 +69,6 @@ the phone without the web UI.
 - **Color**: 300 dpi, legacy genesys backend (sane-backends 1.0.25 in
   `/opt/sane1025`) — the modern backend stalls the head at 300–400 dpi on this
   Pi. The CPU governor must stay `performance` (1 GHz) or the Pi can't drain the
-  USB stream and scans stutter / warp (`cpu-governor-performance.service`).
+  USB stream and scans stutter / warp ([`cpu-governor-performance.service`](../config/systemd/cpu-governor-performance.service)).
 - The file share is a CIFS mount of `\\fileserver.local\scanned` on the Pi; a
   boot guard waits for WiFi and re-mounts it automatically after boot.

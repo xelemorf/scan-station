@@ -73,7 +73,7 @@ sudo cp config/udev/*.rules /etc/udev/rules.d/
 
 ## 4. Config files (not in the repo — they hold secrets)
 
-- `/etc/scanner/scan.env` — copy `config/scan.env.example` and set
+- `/etc/scanner/scan.env` — copy [`config/scan.env.example`](../config/scan.env.example) and set
   `PAPERLESS_URL` and `PAPERLESS_TOKEN`:
 
   ```bash
@@ -94,14 +94,14 @@ sudo cp config/udev/*.rules /etc/udev/rules.d/
   password=<password>
   ```
 
-- `/etc/scanner/smtp.json` (only for the optional `scanner-notify.py`), mode 600 root:
+- `/etc/scanner/smtp.json` (only for the optional [`scanner-notify.py`](../scripts/sbin/scanner-notify.py)), mode 600 root:
 
   ```json
   {"host": "smtp.example", "port": 587, "user": "u", "password": "p",
    "from": "scanstation@example", "to": "you@example"}
   ```
 
-- Edit the CIFS share in `config/systemd/mnt-scanned.mount` before installing:
+- Edit the CIFS share in [`config/systemd/mnt-scanned.mount`](../config/systemd/mnt-scanned.mount) before installing:
   `What=//fileserver.local/scanned` → your server/share.
   (`Options=credentials=/etc/scanner/smb.cred,...`) and create the mount point:
   `sudo mkdir -p /mnt/scanned`.
@@ -117,7 +117,7 @@ sudo systemctl enable --now scanbd.service scanner-display.service \
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-The **e-paper display is optional** — skip `scanner-display.service` (and the SPI
+The **e-paper display is optional** — skip [`scanner-display.service`](../config/systemd/scanner-display.service) (and the SPI
 step) if you don't fit the HAT. The scan flow is identical without it: every
 status write is best-effort (`timeout 2 … || true`) and never blocks a scan.
 
@@ -182,9 +182,9 @@ should switch to `SCANNING…` and then the result screen.
   highly unlikely) will be discarded at power loss.
   Persist changes through `overlayroot-chroot` (or temporarily
   disable the overlay) — edits made in the tmpfs overlay are lost on reboot.
-- `cpu-governor-performance.service` pins the CPU governor to `performance`;
+- [`cpu-governor-performance.service`](../config/systemd/cpu-governor-performance.service) pins the CPU governor to `performance`;
   without it 300 dpi colour scans stutter (USB throughput).
 - **The e-paper display is optional** — the project works without it (skip
-  `scanner-display.service`); no scan depends on status writes succeeding.
-- `scanner-notify.py` is optional: without `/etc/scanner/smtp.json` the udev
+  [`scanner-display.service`](../config/systemd/scanner-display.service)); no scan depends on status writes succeeding.
+- [`scanner-notify.py`](../scripts/sbin/scanner-notify.py) is optional: without `/etc/scanner/smtp.json` the udev
   notifier exits harmlessly.
