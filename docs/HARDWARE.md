@@ -66,6 +66,9 @@ QR sticker._
   the clipped runs and not by the connectors — otherwise continuously opening
   and closing the lid stresses the micro-USB ports (on the Pi and the scanner)
   and wears them out.
+- **Support the micro-USB plugs:** a piece of soft adhesive foam underneath the
+  micro-USB plugs holds them in place — they cannot move at all, so they put no
+  stress on the micro-USB port while the scanner lid is handled.
 - **Do not fasten the cables at the very end of the scanner (where its USB
   connector is)** — a bundle there can prevent the lid from staying open and it
   will auto-close.
