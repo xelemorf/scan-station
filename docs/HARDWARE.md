@@ -42,8 +42,11 @@
 
 ## Storage
 
-- **64 GB microSD** — a cheap Lexar card is plenty: **Class 10, V30, UHS-I, A1**.
-  The whole OS occupies **3.16 GB**; boot time is about **30 seconds**.
+- **microSD** — a cheap Lexar card is plenty: **Class 10, V30, UHS-I, A1** (the
+  reference build uses 64 GB). The whole OS occupies **3.16 GB**; boot time is
+  about **30 seconds**. A smaller card works fine if that's what you have — 32 GB
+  cards are readily available — but avoid 16 GB and smaller: those are less
+  performant.
 
 _Whole-station photo: `docs/hardware/scan-station.jpg` — the assembled station on
 the Canon CanoScan LiDE 200 lid: Raspberry Pi + e-paper HAT showing the idle screen,

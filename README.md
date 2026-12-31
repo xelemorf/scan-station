@@ -43,8 +43,9 @@ display makes the process clearer and more convenient.
 - **Host:** Raspberry Pi Zero 2 W running **Raspberry Pi OS Lite** — the no-GUI
   build of the latest **Debian 13 "trixie"** release (reference image 2026-12-25,
   kernel 6.18.65+rpt-rpi-v7); SPI enabled for the e-paper.
-- **Storage:** 64 GB microSD — a cheap Lexar card (Class 10 / V30 / UHS-I / A1)
-  is plenty: the whole OS takes ~3.16 GB and boots in ~30 s.
+- **Storage:** microSD — a cheap Lexar card (Class 10 / V30 / UHS-I / A1) is
+  plenty: the whole OS takes ~3.16 GB and boots in ~30 s. Smaller cards work (32 GB
+  are readily available) — but avoid 16 GB and under, they are less performant.
 - **Display (optional):** Waveshare 2.13 inch e-Paper HAT — **V4, Rev 2.1 (black and
   red)**, 250×122, `epd2in13b_V4` driver — the station scans fine without it. Close-up:
   [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
