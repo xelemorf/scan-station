@@ -155,6 +155,8 @@ and the build doesn't depend on the snapshot staying up. Check our copy against
 it: SHA-256 `a4d7ba8d62b2dea702ce76be85699940992daf3f44823ddc128812da33dc6e2c`
 (SHA-1 `05824922d91571e1fc2f5cdd270745783d593754`), same as the vendor README.
 
+From the repo root:
+
 ```bash
 tar xzf vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz
 cd sane-backends-1.0.25
