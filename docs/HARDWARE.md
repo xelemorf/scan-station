@@ -7,7 +7,8 @@
   - driver: `epd2in13b_V4` (vendor driver copied from Waveshare's e-Paper repo,
     [`vendor/waveshare_epd/`](../vendor/waveshare_epd/))
   - board photo: [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
-  - mounted on the Raspberry Pi 40-pin GPIO header; BS jumper at `0`
+  - mounted on the Raspberry Pi 40-pin GPIO header (the Pi must be the **Zero 2 WH** —
+    the Zero 2 W with the header pre-soldered); BS jumper at `0`
     (4-line SPI, SPI0 CE0)
   - control pins (from [`vendor/waveshare_epd/epdconfig.py`](../vendor/waveshare_epd/epdconfig.py)):
     `RST=17, DC=25, CS=8, BUSY=24, PWR=18`
@@ -35,10 +36,12 @@
 
 ## Host
 
-- **Raspberry Pi Zero 2 W** running **Raspberry Pi OS Lite** — the no-GUI build of
-  Raspberry Pi OS based on the latest **Debian 13 "trixie"** (reference image
-  2026-12-25, kernel 6.18.65+rpt-rpi-v7). Read-only root via `overlayroot=tmpfs`
-  (root changes go to tmpfs; persistent edits via the lower layer / remount).
+- **Raspberry Pi Zero 2 WH** — the Zero 2 W with its 40-pin GPIO header
+  pre-soldered; the optional e-paper HAT needs it (a plain Zero 2 W has no GPIO
+  header) — running **Raspberry Pi OS Lite**, the no-GUI build of Raspberry Pi OS
+  based on the latest **Debian 13 "trixie"** (reference image 2026-12-25, kernel
+  6.18.65+rpt-rpi-v7). Read-only root via `overlayroot=tmpfs` (root changes go to
+  tmpfs; persistent edits via the lower layer / remount).
 
 ## Storage
 
@@ -59,7 +62,7 @@ QR sticker._
 
 ## Mounting (as built)
 
-- The **Raspberry Pi Zero 2 W is secured to the scanner lid with Dual Lock tape**;
+- The **Raspberry Pi Zero 2 WH is secured to the scanner lid with Dual Lock tape**;
   the e-paper HAT sits on its GPIO header. A short USB cable runs from the Pi to
   the scanner, power comes in via a cable clipped to the lid; clear adhesive
   cable clips keep the cable runs tidy.

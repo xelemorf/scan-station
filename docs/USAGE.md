@@ -6,7 +6,7 @@ of this page (see [`docs/HARDWARE.md`](HARDWARE.md) for how to make your own QR 
 Plain-text quick reminder: [`docs/USAGE.txt`](USAGE.txt) — the same text, ready to
 paste on the file share or behind the QR sticker.
 
-Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 W (`scanstation.local`)
+Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 WH (`scanstation.local`)
 
 A quick reminder of how the station works — handy if it hasn't been used for months.
 

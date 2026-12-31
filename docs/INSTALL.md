@@ -1,7 +1,7 @@
 # Installation
 
 Reference build: **Raspberry Pi OS Lite** (no GUI, Debian 13 "trixie") on a
-Raspberry Pi Zero 2 W. Flash the card with **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**
+Raspberry Pi Zero 2 WH (the Zero 2 W with its 40-pin GPIO header pre-soldered — needed for the optional e-paper HAT). Flash the card with **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**
 — the go-to tool for flashing Raspberry Pi OS.
 Everything from this repo is copied to the same paths the reference station uses.
 
@@ -126,7 +126,7 @@ status write is best-effort (`timeout 2 … || true`) and never blocks a scan.
 The station does **not** scan with the distro's modern SANE. It calls a legacy
 **sane-backends 1.0.25** installed under `/opt/sane1025` for all scans
 (Lineart, Gray, Color) — the modern `genesys` backend stalls the scan head at
-300–400 dpi on the Pi Zero 2 W, while 1.0.25 does 300 dpi cleanly. `scanner.sh`
+300–400 dpi on the Pi Zero 2 WH, while 1.0.25 does 300 dpi cleanly. `scanner.sh`
 hardcodes:
 
 ```

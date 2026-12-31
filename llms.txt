@@ -1,7 +1,7 @@
 # Scan Station
 
 > Button-driven document scanning station built around a Canon CanoScan LiDE 200
-> on a Raspberry Pi Zero 2 W: scanbd turns the scanner's four hardware buttons
+> on a Raspberry Pi Zero 2 WH: scanbd turns the scanner's four hardware buttons
 > into Paperless-ngx uploads or CIFS-share files, with an optional Waveshare
 > 2.13" e-Paper HAT (V4, Rev 2.1, black & red) status display. All modes 300 dpi.
 

@@ -1,7 +1,7 @@
 # Scan Station
 
 A button-driven document scanning station built around a **Canon CanoScan LiDE 200**,
-a **Raspberry Pi Zero 2 W** and a **Waveshare 2.13" e-Paper HAT (V4, Rev 2.1, black & red)**.
+a **Raspberry Pi Zero 2 WH** and a **Waveshare 2.13" e-Paper HAT (V4, Rev 2.1, black & red)**.
 
 > **Mission:** make scanning documents and feeding them into [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) as
 > painless as possible. The station scans **directly, without a laptop or PC
@@ -40,9 +40,11 @@ display makes the process clearer and more convenient.
 - **Scanner:** Canon CanoScan LiDE 200 (USB `04a9:1905`), uses its 4 buttons via SANE.
   Connect it to the Pi's micro-USB OTG port with a **USB-A to Micro-USB OTG adapter or
   cable** (a Mini-USB to Micro-USB cable is being tested as the one-cable alternative).
-- **Host:** Raspberry Pi Zero 2 W running **Raspberry Pi OS Lite** — the no-GUI
-  build of the latest **Debian 13 "trixie"** release (reference image 2026-12-25,
-  kernel 6.18.65+rpt-rpi-v7); SPI enabled for the e-paper.
+- **Host:** **Raspberry Pi Zero 2 WH** — the Zero 2 W with its 40-pin GPIO header
+  pre-soldered; the optional e-paper HAT needs it (a plain Zero 2 W has no GPIO
+  header) — running **Raspberry Pi OS Lite**, the no-GUI build of the latest
+  **Debian 13 "trixie"** release (reference image 2026-12-25, kernel
+  6.18.65+rpt-rpi-v7); SPI enabled for the e-paper.
 - **Storage:** microSD — a cheap Lexar card (Class 10 / V30 / UHS-I / A1) is
   plenty: the whole OS takes ~3.16 GB and boots in ~30 s. Smaller cards work (32 GB
   are readily available) — but avoid 16 GB and under, they are less performant.
@@ -146,7 +148,7 @@ attached.
 
 ## Measured timings
 
-From the reference build's scanner log (300 dpi, Pi Zero 2 W, CPU governor `performance`).
+From the reference build's scanner log (300 dpi, Pi Zero 2 WH, CPU governor `performance`).
 **The scan itself takes the same time in every mode (~26 s)** — what differs is only the post-processing:
 
 - **Button press → scan captured:** ~26 s, both B/W and Color (300 dpi)

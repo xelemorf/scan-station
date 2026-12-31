@@ -1,4 +1,4 @@
-SCAN STATION — Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 W (scanstation.local)
+SCAN STATION — Canon CanoScan LiDE 200 + Raspberry Pi Zero 2 WH (scanstation.local)
 
 A quick reminder of how the station works — handy if it hasn't been used for months.
 
