@@ -39,8 +39,10 @@ Buttons on the scanner (top row, left to right):
   the batch is merged and uploaded immediately, no need to wait for the 60 s
   quiet window.
 - A single SCAN press = a 1-page PDF after the 60 s window.
-- 10–30 page documents are fine: pages are stored on the Pi (~100 KB each, on
-  disk not RAM); the Pi merges + uploads the PDF, Paperless does the OCR.
+- 10–30 page documents are fine: pages are stored on the Pi (~100 KB each).
+  With the recommended filesystem overlay they sit in RAM (the tmpfs overlay) —
+  at that size they easily fit in the ~200 MB free RAM. The Pi merges + uploads
+  the PDF, Paperless does the OCR.
 
 ## What appears where
 
