@@ -145,10 +145,15 @@ sudo apt install build-essential autoconf automake libtool gettext autopoint \
 
 Then build from the **sane-backends 1.0.25** source tarball, **vendored in this
 repo**: [`vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz`](../vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz)
-(origin: Debian snapshot archive, [sane-backends 1.0.25](https://snapshot.debian.org/package/sane-backends/1.0.25-1/)
-— the SANE project no longer hosts this release, so the tarball is included here
-and the build does not depend on the snapshot staying up; hashes in the vendor
-README), genesys backend included:
+— genesys backend included.
+
+**Where it came from (for verification):** Debian snapshot archive —
+[sane-backends 1.0.25 page](https://snapshot.debian.org/package/sane-backends/1.0.25-1/) ·
+[direct download](https://snapshot.debian.org/archive/debian/20151104T215018Z/pool/main/s/sane-backends/sane-backends_1.0.25.orig.tar.gz).
+The SANE project no longer hosts this release, so the tarball is included here
+and the build doesn't depend on the snapshot staying up. Check our copy against
+it: SHA-256 `a4d7ba8d62b2dea702ce76be85699940992daf3f44823ddc128812da33dc6e2c`
+(SHA-1 `05824922d91571e1fc2f5cdd270745783d593754`), same as the vendor README.
 
 ```bash
 tar xzf vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz
