@@ -107,9 +107,16 @@ scripts/
   sbin/            scanner-notify.py, scanner-usb-watchdog.sh, scanner-wait-net.sh,
                    scanner-pause-scan.sh, cpu-perf.sh
 vendor/waveshare_epd/   Waveshare epd2in13b_V4 driver (see its README)
+vendor/sane-backends/   sane-backends 1.0.25 source tarball (legacy scan engine; see its README)
 docs/              HARDWARE, INSTALL, USAGE.md + USAGE.txt, EPD_DISPLAY + screenshots/ + hardware/
 tests/             test_decide.py (state machine tests, no hardware needed)
 ```
+
+**Rebuild inputs:** every third-party piece the build needs is vendored under
+`vendor/` — the Waveshare e-paper driver (`vendor/waveshare_epd/`) and the
+sane-backends 1.0.25 source tarball (`vendor/sane-backends/`) — so a rebuild
+doesn't depend on any external download staying online; everything else comes
+from the Raspberry Pi OS packages listed in `docs/INSTALL.md`.
 
 ## Quick start
 

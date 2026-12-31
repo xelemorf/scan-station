@@ -143,16 +143,15 @@ sudo apt install build-essential autoconf automake libtool gettext autopoint \
     libpng-dev libtiff-dev libltdl-dev libcurl4-openssl-dev libsane-dev
 ```
 
-Then build from the **sane-backends 1.0.25** source tarball — the SANE project no
-longer hosts this old release, but Debian's snapshot archive does:
-[sane-backends 1.0.25 on snapshot.debian.org](https://snapshot.debian.org/package/sane-backends/1.0.25-1/)
-(`sane-backends_1.0.25.orig.tar.gz`, direct link:
-<https://snapshot.debian.org/archive/debian/20151104T215018Z/pool/main/s/sane-backends/sane-backends_1.0.25.orig.tar.gz>),
-genesys backend included:
+Then build from the **sane-backends 1.0.25** source tarball, **vendored in this
+repo**: [`vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz`](../vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz)
+(origin: Debian snapshot archive, [sane-backends 1.0.25](https://snapshot.debian.org/package/sane-backends/1.0.25-1/)
+— the SANE project no longer hosts this release, so the tarball is included here
+and the build does not depend on the snapshot staying up; hashes in the vendor
+README), genesys backend included:
 
 ```bash
-curl -LO https://snapshot.debian.org/archive/debian/20151104T215018Z/pool/main/s/sane-backends/sane-backends_1.0.25.orig.tar.gz
-tar xzf sane-backends_1.0.25.orig.tar.gz
+tar xzf vendor/sane-backends/sane-backends_1.0.25.orig.tar.gz
 cd sane-backends-1.0.25
 ./configure --prefix=/opt/sane1025 --disable-translations
 make && sudo make install
