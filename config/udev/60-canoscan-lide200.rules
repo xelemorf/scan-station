@@ -1,0 +1,2 @@
+# Canon CanoScan LiDE 200 (04a9:1905) — scanner group access for scanbd/saned
+SUBSYSTEM=="usb", ATTR{idVendor}=="04a9", ATTR{idProduct}=="1905", MODE="0660", GROUP="scanner"

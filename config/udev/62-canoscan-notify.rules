@@ -1,0 +1,5 @@
+# USB scanner appeared/disappeared -> informational email (scanner-notify.py)
+# NB: on "remove" the sysfs ATTR{} values are already gone — match the kernel's
+# PRODUCT env instead (vendor/product/rev; e.g. 4a9/1905/100).
+ACTION=="remove", SUBSYSTEM=="usb", ENV{PRODUCT}=="4a9/1905/*", RUN+="/usr/bin/systemctl --no-block start scanner-usb-notify@lost.service"
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="04a9", ATTR{idProduct}=="1905", RUN+="/usr/bin/systemctl --no-block start scanner-usb-notify@back.service"

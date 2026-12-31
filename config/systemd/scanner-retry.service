@@ -1,0 +1,7 @@
+[Unit]
+Description=Scan station — retry failed Paperless uploads
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/scanner/retry-failed.sh

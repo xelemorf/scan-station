@@ -1,0 +1,8 @@
+[Unit]
+Description=Scanned file share (PDF / E-MAIL button destinations)
+
+[Mount]
+What=//fileserver.local/scanned
+Where=/mnt/scanned
+Type=cifs
+Options=credentials=/etc/scanner/smb.cred,uid=saned,gid=scanner,file_mode=0664,dir_mode=0775,vers=3.0,noperm

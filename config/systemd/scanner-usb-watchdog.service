@@ -1,0 +1,6 @@
+[Unit]
+Description=Scanner station USB watchdog (device on USB but scanbd not polling)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/scanner-usb-watchdog.sh

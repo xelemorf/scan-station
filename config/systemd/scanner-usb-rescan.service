@@ -1,0 +1,7 @@
+[Unit]
+Description=Scanner USB attach: settle 3 s, then try-restart scanbd
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/bin/systemctl try-restart scanbd.service

@@ -1,0 +1,149 @@
+# Scan Station
+
+A button-driven document scanning station built around a **Canon CanoScan LiDE 200**,
+a **Raspberry Pi Zero 2 W** and a **Waveshare 2.13" e-Paper HAT (V4, Rev 2.1, black & red)**.
+
+> **Mission:** make scanning documents and feeding them into Paperless-ngx as
+> painless as possible. The station scans **directly, without a laptop or PC
+> being on** — it is fully standalone — and it can run from a power bank, so it
+> isn't tied to a fixed spot in the house. Press a button, get a document in
+> Paperless.
+
+The scanner's own four hardware buttons become a tiny appliance:
+
+| Button | What it does | Goes to |
+|---|---|---|
+| **COPY** | one page, 300 dpi black & white | Paperless-ngx |
+| **SCAN** | multi-page batch → one merged PDF, 300 dpi (60 s quiet, or press **COPY** to send now) | Paperless-ngx |
+| **PDF** | one black & white document scan, 300 dpi | file share (SMB/CIFS) |
+| **E-MAIL** | one colour / photo scan, 300 dpi | file share (SMB/CIFS) |
+
+**All scan modes use 300 dpi.**
+
+The e-paper HAT shows live status: `Scanner: Online/Offline`, the multi-page
+counter (`LAST SCANNED` / `NEXT PAGE`), `✓ SENT` / `✓ SAVED` confirmations and
+error screens. It refreshes ~16 s per update (3-colour e-paper waveform) and
+blanks to white after 3 min of quiet to avoid burn-in.
+
+**Why the display?** When scanning a multi-page document, it is easy to lose
+track of which page has just been scanned — having the page number shown on the
+display makes the process clearer and more convenient.
+
+![Scan Station](docs/hardware/scan-station.jpg)
+
+![Scan Station buttons and printed function labels](docs/hardware/scan-station-buttons.jpg)
+
+![all screens](docs/screenshots/contact_sheet.png)
+
+## Hardware
+
+- **Scanner:** Canon CanoScan LiDE 200 (USB `04a9:1905`), uses its 4 buttons via SANE.
+  Connect it to the Pi's micro-USB OTG port with a **USB-A to Micro-USB OTG adapter or
+  cable** (a Mini-USB to Micro-USB cable is being tested as the one-cable alternative).
+- **Host:** Raspberry Pi Zero 2 W running **Raspberry Pi OS Lite** — the no-GUI
+  build of the latest **Debian 13 "trixie"** release (reference image 2026-12-25,
+  kernel 6.18.65+rpt-rpi-v7); SPI enabled for the e-paper.
+- **Storage:** 64 GB microSD — a cheap Lexar card (Class 10 / V30 / UHS-I / A1)
+  is plenty: the whole OS takes ~3.16 GB and boots in ~30 s.
+- **Display (optional):** Waveshare 2.13 inch e-Paper HAT — **V4, Rev 2.1 (black and
+  red)**, 250×122, `epd2in13b_V4` driver — the station scans fine without it. Close-up:
+  [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
+- **Power:** **minimum 15 W (5 V / 3 A) PSU** — the scanner is bus-powered; weaker
+  supplies brown out under scan load.
+- **SD card:** enable the filesystem overlay (`raspi-config` → **Performance Options →
+  Overlay File System**) — power is cut by pulling the plug; the overlay keeps the
+  root read-only so the card cannot corrupt (see `docs/INSTALL.md`). Changes live in
+  RAM, so failed scans would be discarded on power loss.
+- **Destination:** a Paperless-ngx server (API upload) and a CIFS file share for the
+  PDF / E-MAIL outputs.
+
+Details + installation notes: [`docs/HARDWARE.md`](docs/HARDWARE.md),
+[`docs/INSTALL.md`](docs/INSTALL.md).
+
+## How it works
+
+`scanbd` polls the scanner's buttons through SANE. Each button is mapped to an
+action in `config/scanbd/scanner.d/scanner.conf`, which runs
+`/etc/scanbd/scripts/scanner.sh` with `SCANBD_ACTION=copy|scan|file|email`.
+
+- **Scanning** – `scanner.sh` captures directly to a PNM file via the genesys
+  backend (`scanimage`), then exits so `scanbd` can poll the buttons again while
+  the head parks. A background encoder (`page-encode.sh` / `single-encode.sh`)
+  converts to 1-bit B/W (adaptive threshold, `binarize.py`) or PNG and uploads /
+  moves the result.
+- **Multi-page** – each `SCAN` press adds `page-NNN.png` to `/var/lib/scanner/mp`;
+  a finalizer thread merges them into one PDF after 60 s quiet (`MULTIPAGE_IDLE`)
+  or immediately when **COPY** is pressed (`mp/flush`). A page is counted on the
+  display as soon as its capture starts.
+- **Retry** – failed Paperless uploads stay in `/var/lib/scanner/failed/`;
+  `scanner-retry.timer` re-tries every 2 min.
+- **Watchdogs** – a USB watchdog restarts `scanbd` when the scanner is attached
+  but nobody polls it; a boot guard waits for the network and (re)mounts the
+  CIFS share; udev rules re-probe/rescan on USB add.
+- **Display (optional)** – `scanner-display.service` runs `scanner_display.py`, which reads
+  `status.json` (pushed by the scripts via `status_set.py`) plus the mp spool and
+  renders one of 19 screens (`scanner_ui.py`). It also reflects scanner
+  USB presence (`Scanner: Online/Offline`) and blanks white after 3 min idle.
+- **Notifier** (optional) – `scanner-notify.py` sends a styled HTML e-mail on
+  scanner attach/lost and on boot. Screenshots:
+  [boot online](docs/screenshots/notifier-boot-online.png) ·
+  [scanner lost](docs/screenshots/notifier-scanner-lost.png) ·
+  [scanner back](docs/screenshots/notifier-scanner-back.png).
+
+## Repository layout
+
+```
+config/            files to copy onto the Pi
+  scanbd/          scanbd.conf, scanner.d/scanner.conf, dll.conf, sane-config.conf
+  systemd/         scanner-display, retry timer, watchdogs, mounts, governor
+  udev/            60/61/62-canoscan-*.rules
+  scan.env.example copy to /etc/scanner/scan.env (contains Paperless URL/token)
+scripts/
+  scanner.sh       scanbd action dispatcher (COPY/SCAN/PDF/E-MAIL)
+  page-encode.sh, multipage-finalize.sh, single-encode.sh, retry-failed.sh
+  binarize.py, pnm2png.py
+  epd/             scanner_display.py, scanner_ui.py, status_set.py
+  sbin/            scanner-notify.py, scanner-usb-watchdog.sh, scanner-wait-net.sh,
+                   scanner-pause-scan.sh, cpu-perf.sh
+vendor/waveshare_epd/   Waveshare epd2in13b_V4 driver (see its README)
+docs/              HARDWARE, INSTALL, USAGE, EPD_DISPLAY + screenshots/ + hardware/
+tests/             test_decide.py (state machine tests, no hardware needed)
+```
+
+## Quick start
+
+1. Flash **Raspberry Pi OS Lite** with [Raspberry Pi Imager](https://www.raspberrypi.com/software/) — the go-to tool for flashing Raspberry Pi OS.
+2. See [`docs/INSTALL.md`](docs/INSTALL.md) — OS packages, SPI, file layout, config.
+3. Run the state machine tests: `python3 tests/test_decide.py`.
+4. `docs/EPD_DISPLAY.md` — what each screen means and how the display daemon works.
+
+## Related
+
+- **[Paperless Mobile](https://github.com/astubenbord/paperless-mobile)** — a great
+  Android client for Paperless-ngx (GPL-3.0). Recommended companion: check, search
+  and upload documents from your phone without opening the web UI.
+- **[RaspController](https://play.google.com/store/apps/details?id=it.Ettore.raspcontroller)**
+  — handy Android app for reaching the Pi from your phone (shell, files, service
+  control). A convenience, not part of the station itself.
+
+The e-paper display is an add-on, not a dependency: status writes are wrapped
+best-effort (`timeout 2 … || true`) and every scan path works with no display
+attached.
+
+## Known limits
+
+- The e-paper panel only offers one ~16 s refresh waveform (3-colour); no partial
+  refresh was achievable (custom-LUT attempts hang the controller). The UI is
+  event-driven and batches its updates around that.
+- 300 dpi colour through the modern SANE genesys backend stalls on this Pi, so the
+  station uses legacy sane-backends 1.0.25 in `/opt/sane1025` (see INSTALL).
+
+## License
+
+**PolyForm Noncommercial License 1.0.0** (SPDX: `PolyForm-Noncommercial-1.0.0`) —
+free to use for non-commercial purposes: personal projects, study, research,
+education, charities / public bodies. **Commercial use requires a separate
+license** — open an issue or contact [@xelemorf](https://github.com/xelemorf) to
+arrange one. See [`LICENSE`](LICENSE).
+
+`vendor/waveshare_epd/` is Waveshare sample code (see `vendor/waveshare_epd/README.md`).

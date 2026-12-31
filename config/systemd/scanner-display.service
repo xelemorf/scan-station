@@ -1,0 +1,13 @@
+[Unit]
+Description=Scan station e-paper status display (Waveshare epd2in13b_V4)
+After=local-fs.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/scanner/epd/scanner_display.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

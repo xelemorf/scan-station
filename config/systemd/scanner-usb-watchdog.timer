@@ -1,0 +1,10 @@
+[Unit]
+Description=Scanner station USB watchdog timer
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

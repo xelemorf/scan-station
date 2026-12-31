@@ -1,0 +1,4 @@
+# scan station: scanner (re)enumerated -> settle a moment, then try-restart scanbd
+# (try-restart so a boot-time enumeration cannot clash with the normal unit start;
+#  the 3 s sleep in scanner-usb-rescan.service avoids the SANE "no devices" race)
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="04a9", ATTR{idProduct}=="1905", RUN+="/usr/bin/systemctl --no-block start scanner-usb-rescan.service"

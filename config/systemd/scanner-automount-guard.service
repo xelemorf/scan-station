@@ -1,0 +1,11 @@
+[Unit]
+Description=Wait for network, then ensure scanned-share automount (boot guard)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/scanner-wait-net.sh
+TimeoutStartSec=600
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

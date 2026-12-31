@@ -1,0 +1,9 @@
+[Unit]
+Description=Automount Scanned file share
+
+[Automount]
+Where=/mnt/scanned
+TimeoutIdleSec=0
+
+[Install]
+WantedBy=multi-user.target

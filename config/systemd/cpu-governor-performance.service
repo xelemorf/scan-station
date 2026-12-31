@@ -1,0 +1,11 @@
+[Unit]
+Description=CPU governor performance - scanner USB throughput needs 1 GHz
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cpu-perf.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

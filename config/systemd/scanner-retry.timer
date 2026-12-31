@@ -1,0 +1,10 @@
+[Unit]
+Description=Scan station — retry failed Paperless uploads every 2 min
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=120s
+AccuracySec=20s
+
+[Install]
+WantedBy=timers.target
