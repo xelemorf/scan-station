@@ -3,7 +3,7 @@
 A button-driven document scanning station built around a **Canon CanoScan LiDE 200**,
 a **Raspberry Pi Zero 2 W** and a **Waveshare 2.13" e-Paper HAT (V4, Rev 2.1, black & red)**.
 
-> **Mission:** make scanning documents and feeding them into Paperless-ngx as
+> **Mission:** make scanning documents and feeding them into [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) as
 > painless as possible. The station scans **directly, without a laptop or PC
 > being on** — it is fully standalone — and it can run from a power bank, so it
 > isn't tied to a fixed spot in the house. Press a button, get a document in
@@ -120,6 +120,8 @@ tests/             test_decide.py (state machine tests, no hardware needed)
 
 ## Related
 
+- **[Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)** — the document
+  management system the station feeds (OCR, full-text search, tags, archive).
 - **[Paperless Mobile](https://github.com/astubenbord/paperless-mobile)** — a great
   Android client for Paperless-ngx (GPL-3.0). Recommended companion: check, search
   and upload documents from your phone without opening the web UI.

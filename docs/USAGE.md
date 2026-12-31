@@ -43,7 +43,7 @@ Buttons on the scanner (top row, left to right):
 
 ## What appears where
 
-- COPY / SCAN → Paperless: `https://paperless.example`
+- COPY / SCAN → [Paperless](https://github.com/paperless-ngx/paperless-ngx): `https://paperless.example`
 - PDF / E-MAIL → the file share (`\\fileserver.local\scanned`), move/import manually.
 
 ## Paperless on your phone
