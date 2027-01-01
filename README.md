@@ -1,7 +1,7 @@
 # Scan Station
 
 A button-driven document scanning station built around a **Canon CanoScan LiDE 200**,
-a **Raspberry Pi Zero 2 WH** and a **Waveshare 2.13" e-Paper HAT (V4, Rev 2.1, black & red)**.
+a **Raspberry Pi Zero 2 WH** and a **Waveshare 2.13" e-Paper HAT B (V4, Rev 2.1, black & red)**.
 
 > **Mission:** make scanning documents and feeding them into [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx) as
 > painless as possible. The station scans **directly, without a laptop or PC
@@ -48,7 +48,7 @@ display makes the process clearer and more convenient.
 - **Storage:** microSD — a cheap Lexar card (Class 10 / V30 / UHS-I / A1) is
   plenty: the whole OS takes ~3.16 GB and boots in ~30 s. Smaller cards work (32 GB
   are readily available) — but avoid 16 GB and under, they are less performant.
-- **Display (optional):** Waveshare 2.13 inch e-Paper HAT — **V4, Rev 2.1 (black and
+- **Display (optional):** Waveshare 2.13 inch e-Paper HAT B — **V4, Rev 2.1 (black and
   red)**, 250×122, `epd2in13b_V4` driver — the station scans fine without it. Close-up:
   [docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg](docs/hardware/waveshare-2.13in-epaper-hat-b-v4-rev2.1.jpg)
 - **Power:** **minimum 15 W (5 V / 3 A) PSU** — the scanner is bus-powered; weaker

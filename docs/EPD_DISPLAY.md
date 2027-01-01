@@ -1,6 +1,6 @@
 # E-paper status display
 
-**Waveshare 2.13 inch e-Paper HAT — V4, Rev 2.1 (black and red)**, 250×122.
+**Waveshare 2.13 inch e-Paper HAT B — V4, Rev 2.1 (black and red)**, 250×122.
 The HAT sits upside-down relative to the panel's native orientation, so every
 image is rotated 180° before the driver call (`scanner_display.present()`).
 

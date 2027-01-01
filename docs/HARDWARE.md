@@ -2,7 +2,7 @@
 
 ## E-paper status display
 
-- **Waveshare 2.13 inch e-Paper HAT — V4, Rev 2.1 (black and red)**
+- **Waveshare 2.13 inch e-Paper HAT B — V4, Rev 2.1 (black and red)**
   - 250 × 122 pixels, 3-color e-paper (black / white / red)
   - driver: `epd2in13b_V4` (vendor driver copied from Waveshare's e-Paper repo,
     [`vendor/waveshare_epd/`](../vendor/waveshare_epd/))

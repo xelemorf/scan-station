@@ -10,7 +10,7 @@ A button-driven document scanning station: the four hardware buttons of a
 **Canon CanoScan LiDE 200** flatbed are polled by **scanbd** on a **Raspberry Pi
 Zero 2 WH** (Raspberry Pi OS Lite, Debian 13 "trixie") and dispatch to scripts that
 upload to **Paperless-ngx** or save to a CIFS/SMB share. An optional **Waveshare
-2.13" e-Paper HAT — V4, Rev 2.1 (black & red)** shows the status.
+2.13" e-Paper HAT B — V4, Rev 2.1 (black & red)** shows the status.
 
 Buttons: **COPY** → Paperless single page · **SCAN** → Paperless multipage ·
 **PDF** → B/W file to the share · **E-MAIL** → color file to the share.

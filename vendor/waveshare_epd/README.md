@@ -6,7 +6,7 @@ These files come unmodified from Waveshare's e-Paper repository:
   (`RaspberryPi_JetsonNano/python/lib/waveshare_epd/`):
   `epd2in13b_V4.py`, `epdconfig.py`
 
-They drive the **Waveshare 2.13 inch e-Paper HAT — V4, Rev 2.1 (black and red)**
+They drive the **Waveshare 2.13 inch e-Paper HAT B — V4, Rev 2.1 (black and red)**
 (250×122).
 
 ## License / credit
